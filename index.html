@@ -3,15 +3,38 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="color-scheme" content="dark">
   <title>Syntax</title>
   <link rel="icon" href="iconNoBackgroud.png">
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
   <style>
+    :root {
+      /* Same palette as the loader and the mod menu.
+         Change --accent (and the two rgba() accent values) to recolor the whole page. */
+      --accent:      #8a5cf5;
+      --accent-btn:  #7850d3;                    /* accent at 85% on dark, like the LAUNCH button */
+      --accent-soft: rgba(138, 92, 245, 0.14);
+      --accent-line: rgba(138, 92, 245, 0.45);
+
+      --bg:          #0f0f14;
+      --panel:       #15151a;
+      --element:     #202028;
+      --line:        rgba(255, 255, 255, 0.08);
+
+      --text:        #ebebf2;
+      --text-muted:  #9c9cb0;
+      --text-dim:    #808094;
+    }
+
     body {
       margin: 0;
+      min-height: 100vh;
+      box-sizing: border-box;
       font-family: 'Poppins', sans-serif;
-      background-color: #cbc5e0;
-      color: #2c1e4a;
+      background-color: var(--bg);
+      background-image: radial-gradient(800px 380px at 50% -120px, rgba(138, 92, 245, 0.20), transparent 70%);
+      background-repeat: no-repeat;
+      color: var(--text);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -34,21 +57,22 @@
       font-size: 3rem;
       font-weight: 800;
       margin: 0;
-      color: #2c1e4a;
+      color: var(--text);
     }
 
     p.subtitle {
       font-size: 1.2rem;
       margin-top: 10px;
-      color: #5a4a91;
+      color: var(--text-muted);
     }
 
     .download-button {
-      background: linear-gradient(90deg, #9585ff, #c79cff);
-      color: white;
+      background: var(--accent-btn);
+      color: #fff;
       border: none;
       padding: 15px 35px;
       font-size: 1.1rem;
+      font-weight: 600;
       border-radius: 30px;
       margin: 30px 0;
       cursor: pointer;
@@ -56,13 +80,19 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 4px 20px rgba(144, 64, 255, 0.25);
-      transition: transform 0.25s, box-shadow 0.25s;
+      box-shadow: 0 4px 20px rgba(138, 92, 245, 0.25);
+      transition: transform 0.25s, box-shadow 0.25s, background 0.25s;
     }
 
     .download-button:hover {
+      background: var(--accent);
       transform: translateY(-3px) scale(1.04);
-      box-shadow: 0 6px 25px rgba(144, 64, 255, 0.35);
+      box-shadow: 0 6px 25px rgba(138, 92, 245, 0.40);
+    }
+
+    .download-button:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
     }
 
     .features {
@@ -75,63 +105,92 @@
 
     .feature {
       max-width: 280px;
-      background: rgba(255, 255, 255, 0.35);
+      background: var(--panel);
+      border: 1px solid var(--line);
       padding: 20px;
       border-radius: 15px;
-      transition: transform 0.2s, box-shadow 0.2s;
+      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
     }
 
     .feature:hover {
       transform: translateY(-5px);
-      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      border-color: var(--accent-line);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    }
+
+    /* icon sits in a softly tinted tile, like the selected item in the menu sidebar */
+    .feature-icon {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 14px;
+      background: var(--accent-soft);
     }
 
     .feature-icon img {
-      width: 45px;
-      height: 45px;
-      margin-bottom: 10px;
-      filter: hue-rotate(250deg) saturate(120%);
+      width: 32px;
+      height: 32px;
+      margin: 0;
+      filter: brightness(0) invert(1);   /* turns the icons white so they show on dark */
+      opacity: 0.92;
     }
 
     .feature h3 {
       font-weight: 600;
       margin-bottom: 5px;
-      color: #3c2a66;
+      color: var(--text);
     }
 
     .feature p {
       font-size: 0.92rem;
-      color: #5e548e;
+      color: var(--text-muted);
     }
 
     .instructions {
       max-width: 650px;
       text-align: left;
       margin: 50px auto 20px;
-      background: rgba(255,255,255,0.25);
+      background: var(--panel);
+      border: 1px solid var(--line);
       padding: 20px 25px;
       border-radius: 15px;
     }
 
     .instructions h2 {
-      color: #3c2a66;
+      color: var(--text);
       font-weight: 600;
       margin-bottom: 12px;
     }
 
     .instructions ol {
       padding-left: 20px;
-      color: #5a4a91;
+      color: var(--text-muted);
     }
 
     .instructions ol li {
       margin-bottom: 8px;
     }
 
+    .instructions ol li::marker {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .instructions strong {
+      color: var(--text);
+      background: var(--element);
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-weight: 600;
+    }
+
     footer {
       margin: 40px 0 20px;
       font-size: 0.8rem;
-      color: #888;
+      color: var(--text-dim);
     }
 
     @media (max-width: 600px) {
